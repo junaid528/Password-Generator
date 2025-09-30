@@ -1,0 +1,104 @@
+<!-- filepath: c:\Users\HP\Desktop\DJANGO\firstproject\passgen\templates\home.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="icon" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/icons/shield-lock-fill.svg" type="image/svg+xml">
+    <title>Password Generator App</title>
+    <style>
+      body {
+        background: linear-gradient(270deg, #e0eafc, #cfdef3, #e0eafc);
+        background-size: 600% 600%;
+        animation: gradientBG 16s ease infinite;
+      }
+      @keyframes gradientBG {
+        0% {background-position:0% 50%;}
+        50% {background-position:100% 50%;}
+        100% {background-position:0% 50%;}
+      }
+      .card {
+        max-width: 450px;
+        margin: 40px auto;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        border-radius: 20px;
+      }
+      .center-form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .center-form > * {
+        width: 100%;
+        max-width: 350px;
+        margin-bottom: 15px;
+      }
+      .copyright {
+        font-size: 0.95rem;
+        color: #6c757d;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card p-4">
+        <div class="text-center mb-2">
+          <i class="bi bi-shield-lock fs-1 text-primary animate__animated animate__bounceIn"></i>
+        </div>
+        <h2 class="mb-3 text-primary text-center animate__animated animate__fadeInDown">
+          Creative Password Generator
+        </h2>
+        <p class="text-center mb-4">Answer a few questions to generate a strong password tailored for you!</p>
+        <form action="{% url 'passgen'%}" class="center-form">
+          <div>
+            <label for="length" class="form-label">How long should your password be?</label>
+            <select name="length" id="length" class="form-select">
+              <option value="8">8 characters</option>
+              <option value="10">10 characters</option>
+              <option value="12">12 characters</option>
+              <option value="15">15 characters</option>
+              <option value="20">20 characters</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">What should your password include?</label>
+            <div class="form-check">
+              <input type="checkbox" name="uppercase" class="form-check-input" id="uppercase">
+              <label class="form-check-label" for="uppercase">Uppercase Letters (A-Z)</label>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" name="special" class="form-check-input" id="special">
+              <label class="form-check-label" for="special">Special Characters (!@#$...)</label>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" name="numbers" class="form-check-input" id="numbers">
+              <label class="form-check-label" for="numbers">Numbers (0-9)</label>
+            </div>
+          </div>
+          <div>
+            <label for="customChars" class="form-label">Any word or phrase to include? <span class="text-muted">(optional)</span></label>
+            <input type="text" name="customChars" id="customChars" class="form-control" placeholder="e.g. Junaid, @home, etc.">
+          </div>
+          <button type="submit" class="btn btn-success w-100 mt-2 animate__animated animate__pulse">
+            <i class="bi bi-key"></i> Generate My Password
+          </button>
+        </form>
+        <div class="mt-4 text-center">
+          <a href="{% url 'history' %}" class="btn btn-outline-info">
+            <i class="bi bi-clock-history"></i> View My Password History
+          </a>
+        </div>
+        <hr>
+        <div class="copyright text-center mt-3">
+          <i class="bi bi-c-circle"></i> 2025 Password Generator App. All rights reserved.<br>
+          This tool is for educational purposes only. Do not use generated passwords for sensitive accounts.<br>
+          <span class="text-muted">Icons by <a href="https://icons.getbootstrap.com/" target="_blank">Bootstrap Icons</a>. Design inspired by open-source community.</span>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
